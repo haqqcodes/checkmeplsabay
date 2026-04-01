@@ -1,0 +1,40 @@
+.recent-header {
+  margin-left: 10px;
+}
+
+.recent-content {
+  max-height: 110px;
+  overflow-y: auto;
+}
+
+.recent-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.recent-activity-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.recent-activity-text {
+  margin: 0;
+  font-size: 15px;
+}
+
+.recent-activity-meta {
+  margin: 6px 0 0 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.activity-quiz-title {
+  font-weight: 600;
+}
+
+.placeholder-text {
+  margin-left: 10px;
+}

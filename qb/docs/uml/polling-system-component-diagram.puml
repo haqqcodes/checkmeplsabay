@@ -1,0 +1,110 @@
+@startuml
+title Team10 Polling System - Component Diagram
+
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+
+actor Student
+actor Teacher
+
+package "Frontend SPA (React)" as FE {
+  [Auth Module] as FE_Auth
+  [Quiz Authoring Module] as FE_Authoring
+  [Non-Live Quiz Module] as FE_NonLive
+  [Live Game Module] as FE_Live
+  [Social/Search/Leaderboard Module] as FE_Social
+}
+
+package "Backend (Django + DRF + Channels)" as BE {
+  [REST API Layer] as BE_Rest
+  [WebSocket Layer] as BE_Ws
+  [Services Layer] as BE_Services
+  [Serializers Layer] as BE_Serializers
+  [Domain Models Layer] as BE_Models
+}
+
+database "SQLite" as DB
+queue "Redis / Channel Layer" as REDIS
+
+package "Automated Test Suites" as TESTS {
+  [Frontend Tests] as T_FE
+  [Backend Tests] as T_BE
+}
+
+' Actors -> Frontend
+Student --> FE
+Teacher --> FE
+
+' Frontend composition
+FE_Auth --> BE_Rest : HTTP/JSON
+FE_Authoring --> BE_Rest : HTTP/JSON
+FE_NonLive --> BE_Rest : HTTP/JSON
+FE_Live --> BE_Rest : HTTP/JSON
+FE_Live --> BE_Ws : WebSocket
+FE_Social --> BE_Rest : HTTP/JSON
+
+' Backend flow
+BE_Rest --> BE_Serializers
+BE_Rest --> BE_Services
+BE_Ws --> BE_Services
+BE_Ws --> REDIS
+BE_Services --> REDIS
+BE_Services --> BE_Models
+BE_Serializers --> BE_Models
+BE_Models --> DB
+
+' Coverage mapping
+T_FE ..> FE
+T_BE ..> BE
+
+note right of BE_Rest
+Representative views:
+- auth_views.py
+- quiz_views.py
+- non_live_quiz_views.py
+- leaderboard/search/dashboard views
+end note
+
+note right of BE_Ws
+Representative consumers:
+- host_consumer.py
+- game_consumer.py
+end note
+
+note right of BE_Services
+Representative services:
+- services/non_live_quiz/*
+- game_service.py
+- leaderboard_service.py
+- redis_service.py
+end note
+
+note right of BE_Serializers
+Representative serializers:
+- quiz_serializer.py
+- questions_serializer.py
+- answer_serializer.py
+- non_live_quiz_serializer.py
+- user/leaderboard serializers
+end note
+
+note right of BE_Models
+Representative models:
+- user.py, quiz.py, question.py
+- answers.py, quiz_attempt.py
+- game.py, participant.py, tag.py
+- friendRequest.py (FriendRequest model)
+end note
+
+legend right
+  == Legend ==
+  Rectangle: subsystem/component
+  Cylinder: persistent relational storage
+  Queue: in-memory pub/sub and state
+  Solid arrow: runtime dependency / data flow
+  Dashed arrow: test coverage relation
+endlegend
+
+@enduml

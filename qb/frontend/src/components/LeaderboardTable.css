@@ -1,0 +1,50 @@
+.leaderboard-table-wrapper {
+  width: 100%;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaderboard-table th {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 2px solid #ddd;
+}
+
+.leaderboard-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.leaderboard-table tr:hover {
+  background-color: #f7f7f7;
+}
+
+.leaderboard-rank {
+  display: inline-block;
+  min-width: 48px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-align: center;
+  background-color: #f1f1f1;
+}
+
+.leaderboard-rank--gold {
+  background-color: #ffd700;
+}
+
+.leaderboard-rank--silver {
+  background-color: #c0c0c0;
+}
+
+.leaderboard-rank--bronze {
+  background-color: #cd7f32;
+  color: white;
+}
+
+.leaderboard-empty-message {
+  margin-top: 12px;
+}

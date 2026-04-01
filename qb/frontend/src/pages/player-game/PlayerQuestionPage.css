@@ -1,0 +1,173 @@
+/*  MCQ  */
+.mcq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mcq-answer-btn {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1.25rem 1rem;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  text-align: left;
+  min-height: 72px;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.mcq-submit-wrapper { display: flex; justify-content: center; }
+
+/*  Countdown Timer  */
+.countdown-timer {
+  background-color: #f6f6f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.countdown-number {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.countdown-track {
+  width: 100%;
+  height: 4px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.countdown-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: #0f172a;
+  transition: width 0.5s linear;
+}
+
+/*  Drag and Drop  */
+.drag-blocks { display: flex; flex-direction: column; gap: 10px; }
+
+.drag-block {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background-color: #f4f4f0;
+  color: #0f172a;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+  cursor: grab;
+  transition: border-color 0.2s;
+}
+
+.drag-block:hover { border-color: #cbd5e1; }
+
+.drag-block-main {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.drag-block-actions {
+  display: none;
+  flex-direction: row;
+  gap: 6px;
+}
+
+.drag-move-btn {
+  padding: 0.35rem 0.6rem;
+  min-width: 60px;
+  touch-action: manipulation;
+}
+
+.drag-block-index {
+  min-width: 20px;
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.drag-block-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  color: #0f172a;
+  line-height: 1.6;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .drag-block-actions {
+    display: flex;
+  }
+}
+
+/*  Code Analysis  */
+.code-question { display: flex; flex-direction: column; gap: 12px; }
+
+.code-header { display: flex; gap: 10px; }
+
+.code-badge {
+  background: #1d4ed8;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.code-type { color: #64748b; font-weight: 600; }
+
+.code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: 10px;
+  font-family: monospace;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/*  Host Disconnect Popup  */
+.host-disconnect-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.host-disconnect-card {
+  background-color: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 10px;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+}
+
+.host-disconnect-title {
+  font-weight: 600;
+  color: #856404;
+  margin: 0;
+  font-size: 14px;
+}
+
+.host-disconnect-sub {
+  color: #856404;
+  margin: 0;
+  font-size: 13px;
+}

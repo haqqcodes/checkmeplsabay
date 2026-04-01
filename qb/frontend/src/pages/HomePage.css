@@ -1,0 +1,111 @@
+.home-page {
+    min-height: 100vh;
+    background: #f8fafc;
+    color: #1f2937;
+  }
+  
+  .home-main {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 40px 0 64px;
+  }
+  
+  .hero-section {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 64px 32px;
+    margin-bottom: 32px;
+  }
+  
+  .hero-content {
+    max-width: 720px;
+  }
+  
+  .hero-badge {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  
+  .hero-title {
+    margin: 0 0 16px;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    font-weight: 800;
+  }
+  
+  .hero-subtitle {
+    margin: 0 0 28px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+    max-width: 620px;
+  }
+  
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .role-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  
+  .role-card,
+  .feature-card {
+    background: white;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  }
+  
+  .role-card h2,
+  .feature-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  
+  .role-card p,
+  .feature-card p {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+  
+  .features-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .btn--outline {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    transition: all 0.2s ease;
+  }
+
+  .btn--outline:hover {
+    background: #fff;
+    color: #000;
+  }
+  @media (max-width: 900px) {
+    .role-section,
+    .features-section {
+      grid-template-columns: 1fr;
+    }
+  
+    .hero-section {
+      padding: 40px 24px;
+    }
+  }

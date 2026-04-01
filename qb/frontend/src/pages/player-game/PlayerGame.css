@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap');
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes player-spin {
+  to { transform: rotate(360deg); }
+}
+
+/*Page*/
+.player-page {
+  min-height: 100vh;
+  background-color: #f6f6f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.player-page--light { background-color: #f9f9f7; }
+
+/*  Card  */
+.player-card {
+  width: 100%;
+  max-width: 600px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.06);
+}
+
+.player-card--centered { align-items: center; text-align: center; }
+.player-card--padded { padding: 3rem; }
+
+/* Typography */
+.player-title {
+  color: #0f172a;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.player-rank {
+  color: #0f172a;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.player-score { color: #64748b; font-size: 14px; margin: 0; letter-spacing: 0.05em; }
+.player-muted { color: #94a3b8; font-size: 13px; margin: 0; letter-spacing: 0.05em; }
+.player-subtitle { font-size: 13px; color: #aaa; margin: 0; }
+
+/*  Buttons  */
+.player-btn {
+  background: linear-gradient(135deg, #00aeff, #0077e6);
+  border: none;
+  border-radius: 10px;
+  padding: 1rem 2rem;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.player-btn:hover { opacity: 0.88; }
+.player-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.player-btn-secondary {
+  background-color: transparent;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1rem 2rem;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.player-btn-secondary:hover { opacity: 0.75; }
+
+/*  Actions  */
+.player-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 280px;
+  margin-top: 0.5rem;
+}
+
+/*  Spinner  */
+.player-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e8e8e4;
+  border-top: 3px solid #111;
+  border-radius: 50%;
+  animation: player-spin 1s linear infinite;
+}
+
+/*  Textarea  */
+.player-textarea {
+  background-color: #f9f9f7;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
+  color: #0f172a;
+  font-size: 15px;
+  font-family: 'DM Sans', sans-serif;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+
+.player-textarea:disabled { opacity: 0.5; }
+.player-textarea:focus { border-color: #0f172a; }
+
+/*  Lobby  */
+.lobby-page {
+  min-height: 100vh;
+  background-color: #f9f9f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  padding: 2rem;
+}
+
+.lobby-container {
+  background-color: #ffffff;
+  border: 1px solid #e8e8e4;
+  border-radius: 16px;
+  padding: 3rem;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+}
+
+.lobby-header { text-align: center; margin-bottom: 2rem; }
+
+.lobby-label {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.15em;
+  color: #999;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.lobby-pin {
+  font-size: clamp(3rem, 10vw, 5rem);
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  color: #111;
+  margin: 0;
+  letter-spacing: 0.08em;
+}
+
+.lobby-subtitle { font-size: 14px; color: #aaa; margin-top: 0.5rem; }
+.lobby-divider { height: 1px; background-color: #f0f0ec; margin: 0 0 1.5rem 0; }
+.lobby-count-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; }
+.lobby-count-number { font-size: 22px; font-family: 'DM Mono', monospace; font-weight: 500; color: #111; }
+.lobby-count-label { font-size: 14px; color: #888; flex: 1; }
+.lobby-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #e0e0e0; transition: background-color 0.3s ease; }
+.lobby-dot.connected { background-color: #4caf7d; }
+.lobby-player-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 80px; margin-bottom: 2rem; }
+.lobby-waiting { font-size: 14px; color: #bbb; font-style: italic; align-self: center; }
+
+.lobby-player-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #f4f4f0;
+  border: 1px solid #e8e8e4;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem 0.3rem 0.3rem;
+  animation: fadeSlideIn 0.3s ease both;
+}
+
+.lobby-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #111;
+  color: #fff;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.lobby-player-name { font-size: 13px; color: #333; font-weight: 500; }
+
+.lobby-start-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background-color: #111;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity 0.2s ease;
+}
+
+.lobby-start-btn:hover:not(:disabled) { opacity: 0.85; }
+.lobby-start-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.lobby-hint { text-align: center; font-size: 12px; color: #bbb; margin-top: 0.75rem; }
+
+.lobby-waiting-section { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 2rem 0; }
+.lobby-waiting-title { font-size: 18px; font-weight: 600; color: #111; margin: 0; }
+.lobby-waiting-sub { font-size: 13px; color: #aaa; margin: 0; }
+.lobby-join-toast { margin-top: 1rem; text-align: center; font-size: 14px; color: #4caf7d; font-weight: 500; }

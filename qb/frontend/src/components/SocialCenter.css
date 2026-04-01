@@ -1,0 +1,131 @@
+.social-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+}
+
+.social-modal {
+  width: 100%;
+  max-width: none;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.social-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.social-modal__close {
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.social-modal__error {
+  color: #b91c1c;
+  margin-bottom: 12px;
+}
+
+.social-modal__sections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.social-section {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.social-content {
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+.social-button {
+  padding: 6px 10px; /* smaller size */
+  font-size: 0.85rem; /* slightly smaller text */
+  border-radius: 6px;
+
+  background-color: #4f46e5; /* different colour (indigo) */
+  color: white;
+
+  border: none;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.social-button:hover {
+  background-color: #4338ca; /* darker on hover */
+}
+
+.social-button:disabled {
+  background-color: #a5b4fc;
+  cursor: not-allowed;
+}
+.social-section h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.social-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+}
+
+.social-user-button {
+  border: none;
+  background: none;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.social-item__subtext {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.social-item__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .social-modal__sections {
+    grid-template-columns: 1fr;
+  }
+}

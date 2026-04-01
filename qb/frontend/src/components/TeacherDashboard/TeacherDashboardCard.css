@@ -1,0 +1,25 @@
+.card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.card__title {
+  font-size: 14px;
+  color: #01618a;
+  margin-bottom: 10px;
+}
+
+.card__value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.card__subtitle {
+  font-size: 12px;
+  color: #64748b;
+}

@@ -1,0 +1,45 @@
+.leaderboard-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.leaderboard-main {
+  flex: 1;
+  padding: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.leaderboard-title {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.leaderboard-subtitle {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.leaderboard-back-button {
+  margin-bottom: 16px;
+}
+
+.leaderboard-message {
+  margin-top: 12px;
+}
+
+.leaderboard-error {
+  color: red;
+}
+
+.leaderboard-pagination {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.leaderboard-pagination-text {
+  font-weight: 500;
+}

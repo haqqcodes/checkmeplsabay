@@ -1,0 +1,291 @@
+/* .navbar {
+  background: #000000;
+  color: rgb(170, 239, 164);
+  padding: 1px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar__brand {
+  font-weight: 1000;
+  letter-spacing: 0.2px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navbar__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn--primary {
+  background: #1e1c1c;
+  color: rgb(170, 239, 164);
+}
+
+.btn--primary:hover {
+  background: #202229;
+}
+
+.btn--logout {
+  background-color: #1e1c1c;
+  color: red;
+}
+
+.btn--logout:hover {
+  background: rgb(122, 47, 10);
+}
+
+h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h2 a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.navbar__actions {
+  position: relative;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1000;
+}
+
+.profile-dropdown button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  color: #1e293b;
+}
+
+.profile-dropdown button:hover {
+  background: #f1f5f9;
+}
+
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+ .tooltip:hover::after {
+  opacity: 1;
+} */
+
+.navbar {
+  background: #000000;
+  color: rgb(170, 239, 164);
+  padding: 1px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.navbar__brand {
+  font-weight: 1000;
+  letter-spacing: 0.2px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navbar__actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.navbar h2 {
+  flex: 1;
+}
+
+.btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn--primary {
+  background: #1e1c1c;
+  color: rgb(170, 239, 164);
+}
+
+.btn--primary:hover {
+  background: #202229;
+}
+
+.btn--logout {
+  background-color: #1e1c1c;
+  color: red;
+}
+
+.btn--logout:hover {
+  background: rgb(122, 47, 10);
+}
+
+h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h2 a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Hamburger button — hidden on desktop */
+.navbar__hamburger {
+  display: none;
+  background: #1e1c1c;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: rgb(170, 239, 164);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Mobile drawer */
+.navbar__drawer {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 180px;
+  background: #111;
+  padding: 10px;
+  border-radius: 0 0 12px 12px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.navbar__drawer .btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.navbar__drawer .btn::after {
+  content: attr(data-tooltip);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Tooltip (desktop only) */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.tooltip:hover::after {
+  opacity: 1;
+}
+
+/* Profile dropdown */
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1000;
+}
+
+.profile-dropdown button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  color: #1e293b;
+}
+
+.profile-dropdown button:hover {
+  background: #f1f5f9;
+}
+
+/* ── Mobile breakpoint ── */
+@media (max-width: 1000px) {
+  .navbar__actions {
+    display: none; /* hide the desktop row */
+  }
+
+  .navbar__hamburger {
+    display: block;
+  }
+}
